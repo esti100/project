@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import Hello from './Hello';
+import AddDishForm from './AddDishForm';
 
 // כתובת השרת — React מדבר עם השרת דרך כתובת זו
 const SERVER_URL = 'http://localhost:8000';
@@ -50,6 +51,7 @@ function App() {
   };
 
   // מסך ברוך הבא — למשתמש מחובר
+  // מסך ברוך הבא — למשתמש מחובר
   const welcomePage = (
     <div style={styles.container}>
       <div style={styles.card}>
@@ -58,6 +60,9 @@ function App() {
         <Link to="/hello" style={{ textAlign: 'center', color: '#4f46e5' }}>
           לדף hello
         </Link>
+
+        <AddDishForm styles={styles} />
+
         <button
           style={styles.button}
           onClick={() => { setLoggedInUser(null); setEmail(''); setPassword(''); setMessage(''); }}
