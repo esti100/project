@@ -81,6 +81,11 @@ def login(credentials: UserCredentials):
 
     return {"message": f"ברוך הבא, {email}!", "user_id": user["id"]}
 
+# --- נקודת קצה: שליפת כל המנות ---
+@app.get("/api/dishes")
+def get_dishes():
+    result = supabase.table("dishes").select("*").order("category").execute()
+    return result.data
 
 # נקודת קצה לבדיקה שהשרת עובד
 @app.get("/api/health")
