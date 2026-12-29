@@ -1,3 +1,4 @@
+import MenuPage from "./MenuPage";
 import React, { useState } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import Hello from './Hello';
@@ -60,7 +61,7 @@ function App() {
         <Link to="/hello" style={{ textAlign: 'center', color: '#4f46e5' }}>
           לדף hello
         </Link>
-
+        <MenuPage />
         <AddDishForm styles={styles} />
 
         <button
